@@ -1,0 +1,91 @@
+/*
+ * Estilos globais da PWA dos coletores: reset e classes base.
+ * As variáveis de cor/espaço vêm de @hub/shared (estilos/tokens.css), importado no main.tsx.
+ * Pensado para tela de toque e uso com luva: fonte maior e alvos de toque de no mínimo 48px.
+ */
+
+:root {
+  --altura-toque: 48px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none; /* sem "puxar para atualizar" no meio da bipagem */
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* Respeita entalhe/barras do aparelho em tela cheia. */
+#root {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: var(--altura-toque);
+  padding: var(--espaco-2) var(--espaco-5);
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.botao-primario {
+  background: var(--cor-marca-700);
+  color: #fff;
+
+  &:active:not(:disabled) {
+    background: var(--cor-marca-800);
+  }
+}
+
+.botao-destaque {
+  background: var(--cor-destaque);
+  color: var(--cor-marca-900);
+}
+
+.cartao {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-cartao);
+}
