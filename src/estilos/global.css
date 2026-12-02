@@ -1,6 +1,6 @@
 /*
  * Estilos globais da PWA dos coletores: reset e classes base.
- * As variáveis de cor/espaço vêm de @hub/shared (estilos/tokens.css), importado no main.tsx.
+ * As variáveis de cor/espaço vêm de src/shared/estilos/tokens.css, importado no main.tsx.
  * Pensado para tela de toque e uso com luva: fonte maior e alvos de toque de no mínimo 48px.
  */
 
