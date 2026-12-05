@@ -1,0 +1,116 @@
+.pagina-posto {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    padding: var(--espaco-3) var(--espaco-4);
+    background: var(--cor-marca-700);
+    color: #fff;
+
+    .ola {
+      display: block;
+      font-size: 13px;
+      color: var(--cor-marca-200);
+    }
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--espaco-5) var(--espaco-4);
+  }
+
+  h1 {
+    font-size: 22px;
+    color: var(--cor-marca-700);
+
+    span {
+      font-weight: 400;
+    }
+  }
+
+  .opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--espaco-3);
+  }
+
+  .opcao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-1);
+    min-height: 88px;
+    padding: var(--espaco-4);
+    border: 2px solid var(--cor-borda);
+    border-radius: var(--raio-grande);
+    background: var(--cor-superficie);
+    box-shadow: var(--sombra-cartao);
+    font: inherit;
+    text-align: left;
+    color: var(--cor-texto);
+    cursor: pointer;
+
+    &:active {
+      background: var(--cor-marca-100);
+    }
+
+    &.atual {
+      border-color: var(--cor-marca-500);
+    }
+
+    .nome {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    small {
+      color: var(--cor-texto-suave);
+    }
+  }
+
+  .voltar {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--espaco-1);
+    min-height: var(--altura-toque);
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--cor-marca-500);
+    cursor: pointer;
+  }
+
+  .aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaco-3);
+    padding: var(--espaco-5);
+    color: var(--cor-marca-400);
+
+    p {
+      margin: 0;
+      color: var(--cor-texto);
+
+      strong {
+        display: block;
+      }
+    }
+  }
+
+  .vazio {
+    color: var(--cor-texto-suave);
+  }
+}

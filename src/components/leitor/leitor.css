@@ -1,0 +1,104 @@
+.leitor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cor-marca-700);
+  }
+
+  .linha {
+    display: flex;
+    gap: var(--espaco-2);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 64px;
+    padding: var(--espaco-2) var(--espaco-4);
+    border: 3px solid var(--cor-marca-200);
+    border-radius: var(--raio-grande);
+    font: inherit;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: var(--cor-superficie);
+    caret-color: var(--cor-marca-500);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  /* Verde = pronto para receber a leitura; cinza = perdeu o foco (o operador toca para voltar). */
+  &.pronto input {
+    border-color: var(--cor-sucesso);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-sucesso) 18%, transparent);
+  }
+
+  &.sem-foco label {
+    color: var(--cor-texto-suave);
+  }
+
+  .alternativas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+
+    .ligado {
+      border-color: var(--cor-marca-500);
+      background: var(--cor-marca-100);
+    }
+  }
+}
+
+.leitor-camera {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+
+  video {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .mira {
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    width: 80%;
+    height: 22%;
+    border: 3px solid var(--cor-destaque);
+    border-radius: var(--raio-grande);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .rodape-camera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    padding: var(--espaco-4);
+    padding-bottom: calc(var(--espaco-4) + env(safe-area-inset-bottom));
+    background: var(--cor-marca-900);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+
+    .erro {
+      color: #fda29b;
+    }
+  }
+}

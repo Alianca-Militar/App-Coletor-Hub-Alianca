@@ -52,6 +52,8 @@ src/
 ├── main.tsx, rotas.tsx, api.ts
 ├── estilos/global.css        fonte maior, botões de 48px (toque/luva)
 ├── shared/                   ⚠️ CÓPIA do código comum com o frontend (ver abaixo)
+├── auth/                     login, sessão, rotas protegidas
+│   └── posto/                escolha do setor e da estação (/posto)
 ├── components/
 │   └── atualizacao/          aviso "Nova versão disponível → Atualizar"
 └── pages/<modulo>/<pagina>/<pagina>.tsx + <pagina>.css
@@ -61,7 +63,18 @@ public/icons/                 ícones da PWA (192, 512 e maskable p/ Android)
 
 Mesmos padrões do front web: `snake_case` nos arquivos, `.css` por página aninhado na classe raiz
 (`.pagina-<nome>`), cores pelas variáveis de `src/shared/estilos/tokens.css`, imports com `@/`.
-O login e as telas de bipagem entram a partir do HA-43 (pasta `auth/`, como no front web).
+
+## Login, setor e estação
+
+1. **Login** com o mesmo usuário do HUB (`/login`). Esqueceu a senha: o administrador manda o link pelo
+   sistema web.
+2. **Posto** (`/posto`): o operador escolhe o **setor** (só os marcados no cadastro dele, em
+   Administração → Usuários → Coletor; administrador vê todos) e a **estação** (Cadastros → Estações).
+   Se houver uma opção só, ela é escolhida sozinha. Dados: `GET /api/cadastros/postos/`.
+3. O posto fica salvo **no aparelho** (`hub.coletor.posto`): o próximo operador já encontra a estação.
+   Ao abrir, o app confere se o setor ainda é do usuário e se a estação continua ativa; se não, pede de novo.
+4. A tela inicial mostra o setor, a estação e o operador. As funções de bipagem de cada setor entram nos
+   próximos cards.
 
 ## `src/shared/` — código comum com o frontend
 

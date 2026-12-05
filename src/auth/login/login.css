@@ -1,0 +1,51 @@
+.pagina-login {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--espaco-4);
+  background: linear-gradient(160deg, var(--cor-marca-800), var(--cor-marca-600));
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+    width: 100%;
+    max-width: 420px;
+    padding: var(--espaco-6) var(--espaco-5);
+  }
+
+  .cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaco-2);
+    text-align: center;
+
+    img {
+      border-radius: var(--raio-grande);
+    }
+
+    h1 {
+      font-family: var(--fonte-titulo);
+      font-size: 26px;
+      color: var(--cor-marca-700);
+    }
+
+    p {
+      margin: 0;
+      color: var(--cor-texto-suave);
+    }
+  }
+
+  .botao {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .ajuda {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+    color: var(--cor-texto-suave);
+  }
+}

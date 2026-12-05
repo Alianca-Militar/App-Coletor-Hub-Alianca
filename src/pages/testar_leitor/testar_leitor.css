@@ -1,0 +1,71 @@
+.pagina-testar-leitor {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-4);
+    padding: var(--espaco-3) var(--espaco-4);
+    background: var(--cor-marca-700);
+    color: #fff;
+
+    h1 {
+      font-size: 20px;
+    }
+  }
+
+  .voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    min-height: var(--altura-toque);
+    font-weight: 600;
+    color: var(--cor-marca-200);
+    text-decoration: none;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--espaco-5) var(--espaco-4);
+  }
+
+  .ajuda {
+    margin: 0;
+    color: var(--cor-texto-suave);
+  }
+
+  .leituras {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      padding: var(--espaco-3) var(--espaco-4);
+    }
+
+    strong {
+      font-size: 20px;
+      word-break: break-all;
+    }
+
+    small {
+      color: var(--cor-texto-suave);
+    }
+
+    .vazio {
+      color: var(--cor-texto-suave);
+    }
+  }
+}

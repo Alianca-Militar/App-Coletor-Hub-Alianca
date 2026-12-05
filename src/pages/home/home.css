@@ -1,42 +1,42 @@
 .pagina-home {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--espaco-6);
   min-height: 100%;
-  padding: var(--espaco-5);
-  background: linear-gradient(160deg, var(--cor-marca-800), var(--cor-marca-600));
 
-  .marca {
+  header {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: var(--espaco-2);
-    text-align: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    padding: var(--espaco-3) var(--espaco-4);
+    background: var(--cor-marca-700);
     color: #fff;
 
-    img {
-      border-radius: var(--raio-grande);
-    }
+    .posto {
+      display: flex;
+      flex-direction: column;
 
-    h1 {
-      font-family: var(--fonte-titulo);
-      font-size: 28px;
-    }
+      strong {
+        font-size: 20px;
+      }
 
-    p {
-      margin: 0;
-      color: var(--cor-marca-200);
+      span {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--espaco-1);
+        font-size: 14px;
+        color: var(--cor-marca-200);
+      }
     }
   }
 
   .conexao {
-    display: flex;
-    align-items: center;
-    gap: var(--espaco-2);
-    padding: var(--espaco-3) var(--espaco-5);
-    font-weight: 600;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--cor-superficie);
 
     &.online {
       color: var(--cor-sucesso);
@@ -45,5 +45,50 @@
     &.offline {
       color: var(--cor-erro);
     }
+  }
+
+  main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--espaco-4);
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--espaco-5) var(--espaco-4);
+  }
+
+  .operador {
+    margin: 0;
+    color: var(--cor-texto-suave);
+
+    strong {
+      color: var(--cor-texto);
+    }
+  }
+
+  .sem-funcoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-6) var(--espaco-4);
+    text-align: center;
+    color: var(--cor-marca-300);
+
+    p {
+      margin: 0;
+      color: var(--cor-texto-suave);
+    }
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-4);
+    border-top: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
   }
 }
