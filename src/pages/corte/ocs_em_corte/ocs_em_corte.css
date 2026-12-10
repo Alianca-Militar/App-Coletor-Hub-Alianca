@@ -1,0 +1,110 @@
+.pagina-ocs-em-corte {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-4);
+    padding: var(--espaco-3) var(--espaco-4);
+    background: var(--cor-marca-700);
+    color: #fff;
+
+    h1 {
+      font-size: 20px;
+    }
+  }
+
+  .voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    min-height: var(--altura-toque);
+    font-weight: 600;
+    color: var(--cor-marca-200);
+    text-decoration: none;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--espaco-5) var(--espaco-4);
+  }
+
+  .instrucao {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .vazio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    padding: var(--espaco-5);
+    text-align: center;
+
+    p {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    small {
+      color: var(--cor-texto-suave);
+    }
+  }
+
+  .lista-ocs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+  }
+
+  .oc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    min-height: 88px;
+    padding: var(--espaco-4) var(--espaco-5);
+    color: var(--cor-marca-700);
+    text-decoration: none;
+
+    &:active {
+      background: var(--cor-marca-100);
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    strong {
+      font-size: 22px;
+    }
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--cor-texto);
+    }
+
+    small {
+      color: var(--cor-texto-suave);
+      font-size: 14px;
+    }
+
+    &.bloqueada {
+      opacity: 0.6;
+      color: var(--cor-texto-suave);
+    }
+  }
+}

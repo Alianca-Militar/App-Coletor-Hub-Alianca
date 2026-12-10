@@ -23,7 +23,14 @@ export function campoDeDigitacao(elemento: Element | null): boolean {
   );
 }
 
-/** Câmera disponível como alternativa: precisa do BarcodeDetector (Chrome do Android) e de câmera. */
-export function cameraDisponivel(): boolean {
-  return "BarcodeDetector" in window && !!navigator.mediaDevices?.getUserMedia;
+/**
+ * Por que a câmera não abre aqui (null: pode abrir). O navegador só libera a câmera em HTTPS (ou localhost).
+ * A leitura do código funciona em qualquer navegador: sem o leitor nativo, usa o da biblioteca barcode-detector.
+ */
+export function motivoSemCamera(): string | null {
+  if (!window.isSecureContext) {
+    return "A câmera só funciona com o app aberto em HTTPS. Para testar no celular, use npm run dev:celular.";
+  }
+  if (!navigator.mediaDevices?.getUserMedia) return "Este navegador não dá acesso à câmera.";
+  return null;
 }

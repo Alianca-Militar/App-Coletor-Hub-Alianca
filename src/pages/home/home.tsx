@@ -1,10 +1,12 @@
 import { LogOut, MapPin, ScanBarcode, ScanLine, Wifi, WifiOff } from "lucide-react";
 import { useSyncExternalStore } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import { usePostos } from "@/auth/posto/posto_api";
 import { usePosto } from "@/auth/posto/use_posto";
 import { useSessao } from "@/auth/use_sessao";
+
+import { FUNCOES_DO_SETOR } from "./funcoes";
 
 import "./home.css";
 
@@ -26,6 +28,7 @@ export function Home() {
   const online = useSyncExternalStore(assinarConexao, () => navigator.onLine);
 
   // Só um setor com uma estação: não há para onde trocar.
+  const funcoes = (posto && FUNCOES_DO_SETOR[posto.setor.codigo]) ?? [];
   const podeTrocar = !(setores?.length === 1 && setores[0].estacoes.length === 1);
 
   return (
@@ -51,11 +54,24 @@ export function Home() {
           Operador: <strong>{usuario?.nome}</strong>
         </p>
 
-        {/* As funções de bipagem de cada setor (pelo posto.setor.codigo) entram nos próximos cards. */}
-        <div className="cartao sem-funcoes">
-          <ScanLine size={36} />
-          <p>Nenhuma função de bipagem disponível ainda para este setor.</p>
-        </div>
+        {funcoes.length > 0 ? (
+          <nav className="funcoes">
+            {funcoes.map((f) => (
+              <Link key={f.caminho} to={f.caminho} className="cartao funcao">
+                <f.icone size={32} />
+                <span>
+                  <strong>{f.rotulo}</strong>
+                  <small>{f.descricao}</small>
+                </span>
+              </Link>
+            ))}
+          </nav>
+        ) : (
+          <div className="cartao sem-funcoes">
+            <ScanLine size={36} />
+            <p>Nenhuma função de bipagem disponível ainda para este setor.</p>
+          </div>
+        )}
       </main>
 
       <footer>

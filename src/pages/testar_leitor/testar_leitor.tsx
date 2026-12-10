@@ -4,6 +4,8 @@ import { Link } from "react-router";
 
 import type { OrigemLeitura } from "@/components/leitor/codigo";
 import { Leitor } from "@/components/leitor/leitor";
+import { PainelRetorno } from "@/components/retorno/retorno";
+import { useRetorno } from "@/components/retorno/use_retorno";
 
 import "./testar_leitor.css";
 
@@ -23,9 +25,11 @@ const ROTULO_ORIGEM: Record<OrigemLeitura, string> = {
 /** Confere se o leitor do aparelho está lendo certo (instalação do coletor). Não grava nada. */
 export function TestarLeitor() {
   const [leituras, setLeituras] = useState<Leitura[]>([]);
+  const { retorno, certo, errado } = useRetorno();
 
   function registrar(codigo: string, origem: OrigemLeitura) {
     const hora = new Date().toLocaleTimeString("pt-BR");
+    certo("Leitura recebida", codigo);
     setLeituras((atuais) =>
       [{ id: Date.now() + Math.random(), codigo, origem, hora }, ...atuais].slice(0, 20),
     );
@@ -48,6 +52,15 @@ export function TestarLeitor() {
         </p>
 
         <Leitor aoLer={registrar} instrucao="Bipe um código para testar" />
+
+        <PainelRetorno retorno={retorno} />
+
+        <button
+          className="botao botao-secundario"
+          onClick={() => errado("Exemplo de erro", "Assim aparece uma leitura recusada")}
+        >
+          Ouvir o som de erro
+        </button>
 
         <ol className="leituras">
           {leituras.length === 0 && <li className="vazio">Nenhuma leitura ainda.</li>}

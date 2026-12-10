@@ -1,13 +1,17 @@
 import { fileURLToPath, URL } from "node:url";
 
+import basicSsl from "@vitejs/plugin-basic-ssl";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 const proxyApi = { "/api": "http://127.0.0.1:8000" };
 
-export default defineConfig({
+// `npm run dev:celular` (modo "celular"): HTTPS com certificado de teste e aberto na rede, para usar a câmera no
+// celular (o navegador só libera a câmera em HTTPS). Na 1ª vez o celular avisa que o certificado não é confiável.
+export default defineConfig(({ mode }) => ({
   plugins: [
+    ...(mode === "celular" ? [basicSsl()] : []),
     react(),
     VitePWA({
       // Versão nova não recarrega sozinha (o operador pode estar no meio de uma bipagem):
@@ -44,6 +48,6 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   // 5173 é o front web; o coletor fica na 5174 (já liberada no CORS do backend).
-  server: { port: 5174, strictPort: true, proxy: proxyApi },
+  server: { port: 5174, strictPort: true, proxy: proxyApi, host: mode === "celular" },
   preview: { port: 5174, strictPort: true, proxy: proxyApi },
-});
+}));

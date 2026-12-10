@@ -67,6 +67,36 @@
     }
   }
 
+  .funcoes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+  }
+
+  .funcao {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-4);
+    min-height: 88px;
+    padding: var(--espaco-4) var(--espaco-5);
+    color: var(--cor-marca-700);
+    text-decoration: none;
+
+    &:active {
+      background: var(--cor-marca-100);
+    }
+
+    strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    small {
+      color: var(--cor-texto-suave);
+      font-size: 14px;
+    }
+  }
+
   .sem-funcoes {
     display: flex;
     flex-direction: column;

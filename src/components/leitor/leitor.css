@@ -97,6 +97,12 @@
     font-size: 18px;
     font-weight: 600;
 
+    .botoes-camera {
+      display: flex;
+      flex-shrink: 0;
+      gap: var(--espaco-2);
+    }
+
     .erro {
       color: #fda29b;
     }

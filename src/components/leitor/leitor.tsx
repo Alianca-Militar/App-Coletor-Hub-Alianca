@@ -2,7 +2,7 @@ import { Camera as IconeCamera, Keyboard, ScanLine } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { Camera } from "./camera";
-import { cameraDisponivel, campoDeDigitacao, limparCodigo, type OrigemLeitura } from "./codigo";
+import { campoDeDigitacao, limparCodigo, type OrigemLeitura } from "./codigo";
 
 import "./leitor.css";
 
@@ -57,24 +57,16 @@ export function Leitor({ aoLer, ativo = true, instrucao = "Bipe o código" }: Pr
     };
   }, [puxarFoco]);
 
-  // Rede de segurança: se uma leitura chega sem o campo em foco (ex.: logo após um toque num botão),
-  // os caracteres são juntados aqui em vez de se perderem.
+  // Rede de segurança: se uma leitura começa sem o campo em foco (ex.: logo após um toque num botão),
+  // o primeiro caractere vai para o campo e o foco volta para ele, então o resto da leitura chega inteiro.
   useEffect(() => {
     if (!puxarFoco) return;
-    let buffer = "";
     const aoTeclar = (evento: globalThis.KeyboardEvent) => {
       if (campoDeDigitacao(document.activeElement) || evento.ctrlKey || evento.altKey || evento.metaKey)
         return;
-      if (evento.key === "Enter" || evento.key === "Tab") {
-        if (buffer) {
-          evento.preventDefault();
-          const codigo = limparCodigo(buffer);
-          buffer = "";
-          if (codigo) aoLerRef.current(codigo, "leitor");
-        }
-      } else if (evento.key.length === 1) {
+      if (evento.key.length === 1) {
         evento.preventDefault();
-        buffer += evento.key;
+        setValor((atual) => atual + evento.key);
       }
       campo.current?.focus({ preventScroll: true });
     };
@@ -136,12 +128,10 @@ export function Leitor({ aoLer, ativo = true, instrucao = "Bipe o código" }: Pr
           <Keyboard size={18} />
           {digitando ? "Usar o leitor" : "Digitar"}
         </button>
-        {cameraDisponivel() && (
-          <button className="botao botao-secundario" onClick={() => setComCamera(true)}>
-            <IconeCamera size={18} />
-            Câmera
-          </button>
-        )}
+        <button className="botao botao-secundario" onClick={() => setComCamera(true)}>
+          <IconeCamera size={18} />
+          Câmera
+        </button>
       </div>
 
       {comCamera && (

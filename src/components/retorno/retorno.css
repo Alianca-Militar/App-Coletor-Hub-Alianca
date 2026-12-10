@@ -1,0 +1,107 @@
+.painel-retorno {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  min-height: 104px;
+  padding: var(--espaco-4) var(--espaco-5);
+  border-radius: var(--raio-grande);
+  color: #fff;
+  animation: retorno-entrar 0.18s ease-out;
+
+  strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  span {
+    display: block;
+    margin-top: var(--espaco-1);
+    font-size: 16px;
+    opacity: 0.92;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &.certo {
+    background: var(--cor-sucesso);
+  }
+
+  &.errado {
+    background: var(--cor-erro);
+    animation:
+      retorno-entrar 0.18s ease-out,
+      retorno-tremer 0.4s 0.18s;
+  }
+
+  &.enviando {
+    background: var(--cor-marca-100);
+    color: var(--cor-marca-700);
+  }
+
+  .girando {
+    animation: retorno-girar 1s linear infinite;
+  }
+}
+
+/* Piscada da tela inteira na cor do resultado. */
+.flash-retorno {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  animation: retorno-flash 0.5s ease-out;
+
+  &.certo {
+    background: var(--cor-sucesso);
+  }
+
+  &.errado {
+    background: var(--cor-erro);
+    animation-duration: 0.8s;
+  }
+}
+
+@keyframes retorno-entrar {
+  from {
+    transform: scale(0.96);
+    opacity: 0.4;
+  }
+}
+
+@keyframes retorno-tremer {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes retorno-flash {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes retorno-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painel-retorno,
+  .painel-retorno.errado,
+  .flash-retorno {
+    animation: none;
+  }
+}

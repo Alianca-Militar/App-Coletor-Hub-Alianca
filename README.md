@@ -97,3 +97,17 @@ Instalar a PWA e usar a câmera exigem **HTTPS**. Em `localhost` funciona sem HT
 acessando pelo IP do PC (`http://192.168.x.x:5174`) **não** consegue instalar. Para testar no aparelho
 real, e na VM (HA-12), precisamos de um domínio com certificado (ou um túnel HTTPS, como o Cloudflare
 Tunnel, durante os testes).
+
+### Testar no celular (câmera)
+
+```
+npm run dev:celular
+```
+
+Sobe o coletor em **HTTPS** (certificado de teste) e aberto na rede: no celular, abra
+`https://<IP do PC>:5174`. Na primeira vez o navegador avisa que o certificado não é confiável:
+toque em "Avançado" → "Continuar". Com isso a câmera fica liberada.
+
+A leitura pela câmera usa o leitor nativo do navegador (Chrome do Android) e, sem ele (iPhone,
+Firefox...), o da biblioteca `barcode-detector`, carregado só quando a câmera abre (precisa de internet
+na primeira vez).

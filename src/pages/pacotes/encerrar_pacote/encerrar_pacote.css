@@ -1,0 +1,75 @@
+.pagina-encerrar-pacote {
+  .instrucao {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .escolhido {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
+    border: 2px solid var(--cor-marca-500);
+
+    button {
+      align-self: flex-start;
+    }
+  }
+
+  .vazio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
+    padding: var(--espaco-5);
+    text-align: center;
+
+    p {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  .lista-abertos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+  }
+
+  .aberto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    width: 100%;
+    min-height: 88px;
+    padding: var(--espaco-4) var(--espaco-5);
+    border: none;
+    font: inherit;
+    text-align: left;
+    color: var(--cor-marca-700);
+    cursor: pointer;
+
+    &:active {
+      background: var(--cor-marca-100);
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    strong {
+      font-size: 20px;
+    }
+
+    span {
+      color: var(--cor-texto);
+    }
+
+    small {
+      color: var(--cor-texto-suave);
+      font-size: 14px;
+    }
+  }
+}
