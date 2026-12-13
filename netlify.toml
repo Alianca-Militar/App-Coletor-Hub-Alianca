@@ -1,0 +1,45 @@
+# Publicação do app coletor (PWA) no Netlify (site ligado ao repositório App-Coletor-Hub-Alianca, branch main).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # A API fica na VPS. Não é segredo: o endereço vai dentro do JavaScript publicado de qualquer jeito.
+  VITE_API_URL = "https://apihub.meialuadbarreto.com.br/api"
+
+# Rotas do React: qualquer caminho que não é arquivo abre o index.html. Os arquivos que existem (sw.js,
+# manifest, ícones) são servidos normalmente, porque o Netlify só aplica esta regra quando o arquivo não existe.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# O service worker e o manifest não podem ficar em cache: é por eles que o app instalado se atualiza.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/registerSW.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Content-Type = "application/manifest+json"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Arquivos com hash no nome (gerados pelo Vite): cache longo.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
