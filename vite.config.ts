@@ -5,7 +5,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-const proxyApi = { "/api": "http://127.0.0.1:8000" };
+// changeOrigin: o Django recebe o Host 127.0.0.1 mesmo quando o app é aberto pelo IP da rede (dev:celular).
+const proxyApi = { "/api": { target: "http://127.0.0.1:8000", changeOrigin: true } };
 
 // `npm run dev:celular` (modo "celular"): HTTPS com certificado de teste e aberto na rede, para usar a câmera no
 // celular (o navegador só libera a câmera em HTTPS). Na 1ª vez o celular avisa que o certificado não é confiável.
