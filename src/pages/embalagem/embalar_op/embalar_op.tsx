@@ -148,7 +148,11 @@ export function EmbalarOp() {
       ? "Bipe o código da OP"
       : !estado.caixa
         ? "Bipe a etiqueta da caixa (CX...)"
-        : "Bipe o EAN de cada peça";
+        : estado.conjunto?.ops.some((o) => !o.na_embalagem)
+          ? `Bipe também a OP ${estado.conjunto.ops.find((o) => !o.na_embalagem)?.codigo} (a outra parte do conjunto)`
+          : estado.conjunto
+            ? "Bipe o EAN do conjunto (casaco + calça juntos)"
+            : "Bipe o EAN de cada peça";
 
   return (
     <div className="pagina-embalar-op">
@@ -201,6 +205,7 @@ export function EmbalarOp() {
                 </li>
               ))}
             </ul>
+            {estado.conjunto && <ConjuntoDaOp conjunto={estado.conjunto} />}
             {estado.caixa && (
               <p className="caixa-aberta">
                 <Box size={18} />
@@ -321,6 +326,22 @@ function FecharComFalta({
   aoCancelar: () => void;
   aoFechar: (novo: EstadoEmbalagem) => void;
 }) {
+  if (estado.conjunto)
+    return <FecharConjunto estado={estado} estacao={estacao} aoCancelar={aoCancelar} aoFechar={aoFechar} />;
+  return <FecharUmaOp estado={estado} estacao={estacao} aoCancelar={aoCancelar} aoFechar={aoFechar} />;
+}
+
+function FecharUmaOp({
+  estado,
+  estacao,
+  aoCancelar,
+  aoFechar,
+}: {
+  estado: EstadoEmbalagem;
+  estacao: number;
+  aoCancelar: () => void;
+  aoFechar: (novo: EstadoEmbalagem) => void;
+}) {
   const fechar = useFecharOp();
   const faltam = estado.total - estado.embaladas;
   return (
@@ -344,6 +365,101 @@ function FecharComFalta({
       aoConfirmar={(perdas, observacao) =>
         fechar.mutate({ op: estado.op.id, estacao, perdas, observacao }, { onSuccess: aoFechar })
       }
+    />
+  );
+}
+
+/** OP de conjunto: as OPs irmãs (abertas na embalagem?) e as peças que estão sobrando sem par. */
+function ConjuntoDaOp({ conjunto }: { conjunto: NonNullable<EstadoEmbalagem["conjunto"]> }) {
+  return (
+    <div className="conjunto">
+      <p>
+        <strong>Conjunto {conjunto.codigo}:</strong>{" "}
+        {conjunto.ops.map((o, i) => (
+          <span key={o.id} className={o.na_embalagem ? "aberta" : "fora"}>
+            {i > 0 && " + "}
+            {o.posicao_rotulo.toLowerCase()} {o.codigo}
+            {o.na_embalagem ? "" : " (bipe a OP)"}
+          </span>
+        ))}
+      </p>
+      {conjunto.sem_par.length > 0 && (
+        <p className="sem-par">
+          Sobrando:{" "}
+          {conjunto.sem_par
+            .map((s) => `${s.sobra} ${s.sku || s.produto} (${s.posicao_rotulo.toLowerCase()})`)
+            .join(" · ")}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Fechar o conjunto faltando peças: fecha as OPs irmãs juntas. Um passo por OP que tem peças sobrando: os
+ * motivos dela (defeito, falta, sem par, outro) somam o que falta nela.
+ */
+function FecharConjunto({
+  estado,
+  estacao,
+  aoCancelar,
+  aoFechar,
+}: {
+  estado: EstadoEmbalagem;
+  estacao: number;
+  aoCancelar: () => void;
+  aoFechar: (novo: EstadoEmbalagem) => void;
+}) {
+  const fechar = useFecharOp();
+  const conjunto = estado.conjunto!;
+  const comFalta = conjunto.ops.filter((o) => o.faltam > 0);
+  const [passo, setPasso] = useState(0);
+  const [motivos, setMotivos] = useState<Record<number, Record<string, number>>>({});
+
+  if (comFalta.length === 0)
+    return (
+      <MotivosDaDiferenca
+        titulo={`Fechar o conjunto ${conjunto.codigo}`}
+        texto="Não falta nenhuma peça: as OPs fecham sozinhas ao bipar o último conjunto."
+        faltam={-1}
+        textoConfirmar="Fechar"
+        processando={false}
+        erro={null}
+        aoCancelar={aoCancelar}
+        aoConfirmar={aoCancelar}
+      />
+    );
+
+  const op = comFalta[passo];
+  const ultimo = passo === comFalta.length - 1;
+  const sobrando = conjunto.sem_par.filter((s) => s.op === op.codigo);
+  return (
+    <MotivosDaDiferenca
+      key={op.id}
+      titulo={`Fechar o conjunto ${conjunto.codigo} · ${op.codigo} (${passo + 1}/${comFalta.length})`}
+      texto={
+        <>
+          {op.posicao_rotulo} {op.codigo}: <b>{op.faltam} peças</b> não viraram conjunto
+          {sobrando.length > 0 && ` (${sobrando.map((s) => `${s.sobra} ${s.sku || s.produto}`).join(", ")})`}.
+          Peça que sobrou porque faltou a outra parte é <b>Sem par</b>. As duas OPs fecham juntas.
+        </>
+      }
+      faltam={op.faltam}
+      semPar
+      textoConfirmar={ultimo ? "Fechar as OPs" : "Próxima OP"}
+      processando={fechar.isPending}
+      erro={fechar.error}
+      aoCancelar={() => (passo > 0 ? setPasso(passo - 1) : aoCancelar())}
+      aoConfirmar={(perdas, observacao) => {
+        const todos = { ...motivos, [op.id]: perdas };
+        setMotivos(todos);
+        if (!ultimo) return setPasso(passo + 1);
+        const { [estado.op.id]: daSessao = {}, ...irmas } = todos;
+        fechar.mutate(
+          { op: estado.op.id, estacao, perdas: daSessao, perdas_irmas: irmas, observacao },
+          { onSuccess: aoFechar },
+        );
+      }}
     />
   );
 }

@@ -246,3 +246,22 @@
     }
   }
 }
+
+/* OP de conjunto: as OPs irmãs e as peças sobrando sem par. */
+.conjunto {
+  margin-top: 8px;
+  font-size: 15px;
+
+  p {
+    margin: 4px 0;
+  }
+
+  .fora {
+    color: #b42318;
+    font-weight: 700;
+  }
+
+  .sem-par {
+    color: #b54708;
+  }
+}

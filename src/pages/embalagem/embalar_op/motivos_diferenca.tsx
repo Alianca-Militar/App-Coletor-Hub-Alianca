@@ -16,6 +16,7 @@ export function MotivosDaDiferenca({
   erro,
   aoConfirmar,
   aoCancelar,
+  semPar = false,
 }: {
   titulo: string;
   texto: ReactNode;
@@ -25,8 +26,11 @@ export function MotivosDaDiferenca({
   erro: unknown;
   aoConfirmar: (perdas: Record<string, number>, observacao: string) => void;
   aoCancelar: () => void;
+  /** Mostra o motivo "Sem par" (só nas OPs de conjunto). */
+  semPar?: boolean;
 }) {
-  const { data: motivos } = useMotivos();
+  const { data: todos } = useMotivos();
+  const motivos = todos?.filter((m) => semPar || m.valor !== "sem_par");
   const [quantidades, setQuantidades] = useState<Record<string, string>>({});
   const [observacao, setObservacao] = useState("");
   const soma = Object.values(quantidades).reduce((total, v) => total + (Number(v) || 0), 0);

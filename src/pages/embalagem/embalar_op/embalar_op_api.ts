@@ -22,6 +22,15 @@ export interface EstadoEmbalagem {
   caixa: { codigo: string; pecas: number } | null;
   /** Caixas já liberadas para a expedição. */
   caixas: { codigo: string; pecas: number; liberada_em: string }[];
+  /**
+   * OP de conjunto: as linhas de `itens` são os SKUs do conjunto (bipa o EAN do conjunto). Aqui: as OPs irmãs
+   * (abertas na embalagem?), o que falta em cada uma e as peças sobrando sem par. null: OP comum.
+   */
+  conjunto: {
+    codigo: string;
+    ops: { id: number; codigo: string; posicao_rotulo: string; na_embalagem: boolean; faltam: number }[];
+    sem_par: { op: string; posicao_rotulo: string; produto: string; sku: string; sobra: number }[];
+  } | null;
   /** Só na resposta da peça. */
   peca?: { item: number; produto: string; sku: string };
   fechou?: boolean;
@@ -66,8 +75,15 @@ export const useApontamentoParcial = () =>
 
 export const useFecharOp = () =>
   useAcao(
-    (d: ComOp & { perdas: Record<string, number>; observacao: string }) => `${BASE}/ops/${d.op}/fechar/`,
-    ({ estacao, perdas, observacao }) => ({ estacao, perdas, observacao }),
+    (
+      d: ComOp & {
+        perdas: Record<string, number>;
+        observacao: string;
+        /** Conjunto: os motivos de cada OP irmã ({op_id: motivos}). */
+        perdas_irmas?: Record<number, Record<string, number>>;
+      },
+    ) => `${BASE}/ops/${d.op}/fechar/`,
+    ({ estacao, perdas, observacao, perdas_irmas }) => ({ estacao, perdas, observacao, perdas_irmas }),
   );
 
 export function useMotivos() {
